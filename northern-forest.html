@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northern Forest — Campass Studios</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ice:#e8f4f8;
+  --ice-dim:#b8d4de;
+  --frost:#7aafc4;
+  --steel:#3a6678;
+  --deep:#1a3344;
+  --midnight:#0d1f2d;
+  --abyss:#060e15;
+  --snow:#f0f8fc;
+  --mist:rgba(120,180,210,0.12);
+  --text:#d4eaf5;
+  --text-dim:#7aafc4;
+  --accent:#a8d8ea;
+  --warn:#c8e6f0;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-serif:'Libre Baskerville',serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--abyss);color:var(--text);font-family:var(--font-body);overflow-x:hidden;}
+
+/* PAGE SYSTEM */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ═══════════ MAIN PAGE ═══════════ */
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 4rem;
+  background:linear-gradient(to bottom,rgba(6,14,21,0.97),transparent);
+  backdrop-filter:blur(10px);
+}
+.nav-logo{
+  font-family:var(--font-display);font-size:1.4rem;letter-spacing:0.15em;
+  color:var(--ice);text-decoration:none;
+}
+.nav-logo span{color:var(--frost);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{
+  font-size:0.7rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--text-dim);text-decoration:none;transition:color 0.3s;
+}
+.nav-links a:hover{color:var(--ice);}
+.nav-doc-btn{
+  font-size:0.65rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--abyss);background:var(--frost);border:none;
+  padding:0.65rem 1.6rem;cursor:pointer;transition:background 0.3s;
+}
+.nav-doc-btn:hover{background:var(--ice);}
+
+/* HERO */
+.hero{
+  min-height:100vh;position:relative;display:flex;
+  align-items:flex-end;justify-content:flex-start;
+  padding:0 4rem 6rem;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to top,rgba(6,14,21,1) 0%,rgba(6,14,21,0.5) 40%,rgba(6,14,21,0.1) 100%),
+    linear-gradient(to right,rgba(6,14,21,0.8) 0%,transparent 60%);
+}
+.hero-img{
+  position:absolute;inset:0;
+  background:url('1000725181.jpg') center/cover no-repeat;
+  filter:saturate(0.7) brightness(0.6);
+}
+.hero-content{position:relative;z-index:1;max-width:700px;}
+.hero-eyebrow{
+  font-size:0.6rem;font-weight:600;letter-spacing:0.5em;text-transform:uppercase;
+  color:var(--frost);margin-bottom:1.2rem;
+  opacity:0;animation:fadeUp 1s 0.3s forwards;
+}
+.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(5rem,11vw,10rem);
+  line-height:0.9;letter-spacing:0.05em;
+  color:var(--ice);margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp 1s 0.5s forwards;
+}
+.hero-title span{display:block;color:var(--frost);font-size:0.65em;}
+.hero-sub{
+  font-family:var(--font-serif);font-style:italic;font-size:1.05rem;
+  color:var(--text-dim);line-height:1.8;max-width:480px;margin-bottom:3rem;
+  opacity:0;animation:fadeUp 1s 0.7s forwards;
+}
+.hero-actions{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 1s 0.9s forwards;
+}
+.btn-ice{
+  font-size:0.65rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--abyss);background:var(--ice);padding:0.9rem 2.4rem;
+  text-decoration:none;border:1px solid var(--ice);transition:all 0.3s;
+}
+.btn-ice:hover{background:transparent;color:var(--ice);}
+.btn-ghost{
+  font-size:0.65rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--frost);background:transparent;padding:0.9rem 2.4rem;
+  border:1px solid rgba(122,175,196,0.4);transition:all 0.3s;cursor:pointer;
+  text-decoration:none;
+}
+.btn-ghost:hover{border-color:var(--frost);background:rgba(122,175,196,0.08);}
+
+/* SCROLL INDICATOR */
+.scroll-hint{
+  position:absolute;bottom:2rem;right:4rem;z-index:1;
+  font-size:0.55rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--text-dim);writing-mode:vertical-rl;
+  display:flex;align-items:center;gap:1rem;
+}
+.scroll-hint::before{content:'';width:1px;height:60px;background:var(--frost);opacity:0.4;}
+
+/* STATS */
+.stats{
+  background:var(--midnight);
+  border-top:1px solid rgba(122,175,196,0.15);
+  border-bottom:1px solid rgba(122,175,196,0.15);
+  display:grid;grid-template-columns:repeat(5,1fr);
+}
+.stat-item{
+  padding:2.5rem 2rem;text-align:center;
+  border-right:1px solid rgba(122,175,196,0.1);
+  transition:background 0.3s;
+}
+.stat-item:last-child{border-right:none;}
+.stat-item:hover{background:rgba(122,175,196,0.05);}
+.stat-num{
+  font-family:var(--font-display);font-size:3rem;
+  color:var(--frost);line-height:1;margin-bottom:0.4rem;letter-spacing:0.05em;
+}
+.stat-label{
+  font-size:0.55rem;font-weight:600;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--text-dim);
+}
+
+/* ABOUT */
+.about{padding:8rem 4rem;background:var(--abyss);position:relative;overflow:hidden;}
+.about::before{
+  content:'';position:absolute;top:-200px;right:-200px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(122,175,196,0.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.about-inner{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;}
+.label{
+  font-size:0.55rem;font-weight:600;letter-spacing:0.5em;text-transform:uppercase;
+  color:var(--frost);margin-bottom:1rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.label::after{content:'';flex:1;max-width:40px;height:1px;background:var(--frost);opacity:0.4;}
+.big-title{
+  font-family:var(--font-display);font-size:clamp(2.5rem,4vw,3.8rem);
+  color:var(--ice);line-height:1.05;margin-bottom:2rem;letter-spacing:0.05em;
+}
+.about-text p{color:var(--text-dim);line-height:1.9;margin-bottom:1.2rem;font-size:0.95rem;}
+.about-text p:first-of-type{font-family:var(--font-serif);font-style:italic;font-size:1.05rem;color:var(--text);}
+.feat-list{margin-top:2rem;display:flex;flex-direction:column;gap:0.7rem;}
+.feat-row{display:flex;align-items:center;gap:1rem;font-size:0.88rem;color:var(--text-dim);}
+.feat-row::before{content:'—';color:var(--frost);font-size:0.7rem;}
+.about-imgs{position:relative;height:520px;}
+.img-main{
+  position:absolute;top:0;left:0;width:80%;height:340px;
+  overflow:hidden;border:1px solid rgba(122,175,196,0.15);
+}
+.img-main img,.img-sub img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(0.75);}
+.img-sub{
+  position:absolute;bottom:0;right:0;width:65%;height:240px;
+  overflow:hidden;border:1px solid rgba(122,175,196,0.15);
+}
+.img-frost-block{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:100px;height:100px;background:var(--frost);opacity:0.06;
+}
+
+/* GALLERY */
+.gallery{padding:0 4rem 8rem;background:var(--abyss);}
+.gallery-inner{max-width:1200px;margin:0 auto;}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:220px 220px;gap:3px;}
+.g{overflow:hidden;position:relative;cursor:pointer;}
+.g:nth-child(1){grid-row:1/3;}
+.g img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(0.65) brightness(0.85);transition:all 0.6s ease;}
+.g:hover img{filter:saturate(0.9) brightness(1);transform:scale(1.04);}
+.g-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,14,21,0.5),transparent 50%);}
+
+/* FEATURES */
+.features{padding:8rem 4rem;background:var(--midnight);}
+.features-inner{max-width:1100px;margin:0 auto;}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(122,175,196,0.08);margin-top:4rem;}
+.feat-card{
+  background:var(--midnight);padding:2.5rem 2rem;
+  border-top:2px solid transparent;transition:border-color 0.3s,background 0.3s;
+}
+.feat-card:hover{border-top-color:var(--frost);background:rgba(122,175,196,0.04);}
+.feat-icon{font-size:1.8rem;margin-bottom:1.2rem;display:block;}
+.feat-card-title{
+  font-family:var(--font-display);font-size:1.3rem;letter-spacing:0.08em;
+  color:var(--ice);margin-bottom:0.8rem;
+}
+.feat-card-desc{font-size:0.88rem;color:var(--text-dim);line-height:1.8;}
+
+/* CONTACT + CTA */
+.contact-cta{
+  padding:10rem 4rem;background:var(--abyss);
+  position:relative;overflow:hidden;text-align:center;
+}
+.contact-cta::before{
+  content:'NORTHERN FOREST';
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:var(--font-display);font-size:15vw;
+  color:rgba(122,175,196,0.03);white-space:nowrap;pointer-events:none;
+  letter-spacing:0.1em;
+}
+.contact-inner{position:relative;z-index:1;}
+.contact-inner .big-title{font-size:clamp(2rem,4vw,3.5rem);margin-bottom:1rem;}
+.contact-inner p{font-family:var(--font-serif);font-style:italic;color:var(--text-dim);margin-bottom:3rem;font-size:1.05rem;}
+.contact-email{
+  display:inline-flex;align-items:center;gap:0.8rem;margin-top:2rem;
+  font-size:0.75rem;font-weight:500;letter-spacing:0.15em;
+  color:var(--frost);text-decoration:none;border-bottom:1px solid rgba(122,175,196,0.3);
+  padding-bottom:0.3rem;transition:color 0.3s,border-color 0.3s;
+}
+.contact-email:hover{color:var(--ice);border-color:var(--ice);}
+.cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;}
+
+/* FOOTER */
+footer{
+  background:var(--midnight);border-top:1px solid rgba(122,175,196,0.1);
+  padding:2.5rem 4rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{font-family:var(--font-display);font-size:1rem;letter-spacing:0.15em;color:var(--frost);}
+.footer-links{display:flex;gap:2rem;list-style:none;}
+.footer-links a{font-size:0.65rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);text-decoration:none;transition:color 0.3s;}
+.footer-links a:hover{color:var(--ice);}
+footer p{font-size:0.75rem;color:rgba(122,175,196,0.3);}
+
+/* ═══════════ DOC PAGE ═══════════ */
+.doc-page{background:#0a1520;}
+
+.doc-nav{
+  background:rgba(10,21,32,0.97);border-bottom:1px solid rgba(122,175,196,0.15);
+  padding:1rem 4rem;display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;
+}
+.doc-nav-logo{font-family:var(--font-display);font-size:1rem;letter-spacing:0.15em;color:var(--frost);cursor:pointer;}
+.doc-back{
+  font-size:0.6rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--text-dim);background:transparent;border:1px solid rgba(122,175,196,0.2);
+  padding:0.5rem 1.2rem;cursor:pointer;transition:all 0.3s;
+}
+.doc-back:hover{color:var(--ice);border-color:var(--frost);}
+
+.doc-hero{
+  background:linear-gradient(135deg,var(--midnight) 0%,var(--deep) 50%,#0f2535 100%);
+  padding:5rem 4rem;border-bottom:1px solid rgba(122,175,196,0.1);position:relative;overflow:hidden;
+}
+.doc-hero::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:40%;
+  background:linear-gradient(to left,rgba(122,175,196,0.04),transparent);
+}
+.doc-badge{
+  display:inline-block;background:rgba(122,175,196,0.15);color:var(--frost);
+  font-size:0.55rem;font-weight:600;letter-spacing:0.35em;text-transform:uppercase;
+  padding:0.4rem 1rem;margin-bottom:1.2rem;border:1px solid rgba(122,175,196,0.2);
+}
+.doc-hero h1{font-family:var(--font-display);font-size:clamp(3rem,6vw,5rem);letter-spacing:0.08em;color:var(--ice);margin-bottom:0.5rem;}
+.doc-hero p{font-family:var(--font-serif);font-style:italic;color:var(--text-dim);font-size:1.05rem;margin-bottom:2rem;}
+.doc-meta-row{display:flex;gap:2.5rem;flex-wrap:wrap;}
+.doc-meta-item{}
+.doc-meta-label{font-size:0.5rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:rgba(122,175,196,0.5);margin-bottom:0.2rem;}
+.doc-meta-val{font-family:var(--font-display);font-size:0.9rem;letter-spacing:0.1em;color:var(--accent);}
+
+.doc-layout{display:grid;grid-template-columns:240px 1fr;}
+.doc-sidebar{background:var(--midnight);border-right:1px solid rgba(122,175,196,0.08);padding:2.5rem 0;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;}
+.doc-sidebar-group{margin-bottom:2.5rem;}
+.doc-sidebar-heading{font-size:0.5rem;font-weight:600;letter-spacing:0.35em;text-transform:uppercase;color:rgba(122,175,196,0.35);padding:0 1.5rem;margin-bottom:0.6rem;}
+.doc-sidebar-link{display:block;padding:0.45rem 1.5rem;font-size:0.72rem;color:var(--text-dim);cursor:pointer;border-left:2px solid transparent;transition:all 0.2s;}
+.doc-sidebar-link:hover,.doc-sidebar-link.active{color:var(--frost);border-left-color:var(--frost);background:rgba(122,175,196,0.05);}
+
+.doc-content{padding:4rem 5rem;max-width:820px;}
+.doc-sec{margin-bottom:4rem;padding-bottom:3.5rem;border-bottom:1px solid rgba(122,175,196,0.08);}
+.doc-sec:last-child{border-bottom:none;}
+.doc-sec-tag{font-size:0.5rem;font-weight:600;letter-spacing:0.45em;text-transform:uppercase;color:var(--frost);margin-bottom:0.5rem;}
+.doc-sec-title{font-family:var(--font-display);font-size:1.8rem;letter-spacing:0.06em;color:var(--ice);margin-bottom:1.5rem;}
+.doc-sec p{color:var(--text-dim);line-height:1.9;margin-bottom:1rem;font-size:0.95rem;}
+.doc-sec p strong{color:var(--text);}
+
+.step-list{display:flex;flex-direction:column;gap:1.2rem;margin:1.5rem 0;}
+.step-row{display:flex;gap:1.2rem;align-items:flex-start;}
+.step-n{min-width:34px;height:34px;background:var(--steel);color:var(--ice);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:0.9rem;letter-spacing:0.05em;flex-shrink:0;}
+.step-body .step-h{font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text);margin-bottom:0.3rem;}
+.step-body .step-p{font-size:0.9rem;color:var(--text-dim);line-height:1.7;}
+
+.doc-table{width:100%;border-collapse:collapse;margin:1.5rem 0;}
+.doc-table th{font-size:0.55rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--frost);background:rgba(122,175,196,0.07);padding:0.7rem 1rem;text-align:left;border-bottom:1px solid rgba(122,175,196,0.15);}
+.doc-table td{padding:0.75rem 1rem;border-bottom:1px solid rgba(122,175,196,0.06);color:var(--text-dim);font-size:0.9rem;}
+.doc-table td:first-child{color:var(--text);font-size:0.8rem;font-weight:500;}
+.doc-table tr:hover td{background:rgba(122,175,196,0.03);}
+.yes{color:#6bcf8a;font-weight:600;}
+.no{color:var(--text-dim);}
+
+.note{background:rgba(122,175,196,0.06);border-left:2px solid var(--frost);padding:1rem 1.5rem;margin:1.5rem 0;}
+.note-h{font-size:0.6rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--frost);margin-bottom:0.4rem;}
+.note p{margin:0;font-size:0.9rem;}
+
+.code{background:var(--midnight);border:1px solid rgba(122,175,196,0.1);padding:1.2rem 1.5rem;margin:1.2rem 0;font-family:'Courier New',monospace;font-size:0.8rem;color:var(--accent);line-height:1.9;overflow-x:auto;}
+.code .cm{color:rgba(122,175,196,0.35);}
+
+.feat-2col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0;}
+.f-card{background:rgba(122,175,196,0.04);border:1px solid rgba(122,175,196,0.1);padding:1.3rem;border-top:2px solid var(--steel);}
+.f-card-title{font-size:0.8rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text);margin-bottom:0.4rem;}
+.f-card-desc{font-size:0.85rem;color:var(--text-dim);line-height:1.6;}
+
+.doc-footer{background:var(--midnight);border-top:1px solid rgba(122,175,196,0.1);padding:2rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.doc-footer p{font-size:0.75rem;color:rgba(122,175,196,0.3);}
+.doc-footer a{font-size:0.65rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--frost);text-decoration:none;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav,.doc-nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .hero{padding:0 1.5rem 5rem;}
+  .about,.gallery,.features,.contact-cta{padding:5rem 1.5rem;}
+  .about-inner{grid-template-columns:1fr;gap:3rem;}
+  .about-imgs{height:280px;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .g:nth-child(1){grid-row:auto;height:200px;}
+  .g{height:180px;}
+  .features-grid{grid-template-columns:1fr;}
+  .stats{grid-template-columns:repeat(3,1fr);}
+  .doc-layout{grid-template-columns:1fr;}
+  .doc-sidebar{display:none;}
+  .doc-content{padding:2rem 1.5rem;}
+  .doc-hero{padding:3rem 1.5rem;}
+  .feat-2col{grid-template-columns:1fr;}
+  footer,.doc-footer{padding:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ MAIN PAGE ════════════ -->
+<div id="mainPage" class="page active">
+
+<nav>
+  <a class="nav-logo" href="#"><span>Campass</span> Studios</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-doc-btn" onclick="showPage('docPage')">Documentation</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Unreal Engine · Open World Environment Pack</p>
+    <h1 class="hero-title">
+      Northern
+      <span>Forest</span>
+    </h1>
+    <p class="hero-sub">Where the ice meets the treeline and nothing moves — except the birds. A cinematic frozen wilderness, ready to drop into your game.</p>
+    <div class="hero-actions">
+      <a class="btn-ice" href="https://www.fab.com/sellers/Campass%20Studios" target="_blank">Get on Fab</a>
+      <button class="btn-ghost" onclick="showPage('docPage')">Documentation →</button>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item"><div class="stat-num">4.19</div><div class="stat-label">Engine Version</div></div>
+  <div class="stat-item"><div class="stat-num">4K</div><div class="stat-label">PBR Textures</div></div>
+  <div class="stat-item"><div class="stat-num">BP</div><div class="stat-label">Blueprint Only</div></div>
+  <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">Fog FX Systems</div></div>
+  <div class="stat-item"><div class="stat-num">AAA</div><div class="stat-label">Quality Grade</div></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <p class="label">About This Pack</p>
+      <h2 class="big-title">FROZEN. VAST. ALIVE.</h2>
+      <p>Northern Forest is a cinematic, open-world environment pack capturing the haunting beauty of a frozen boreal wilderness at the edge of winter — inspired by the remote forests of Scandinavia and northern Canada.</p>
+      <p>Every element is handcrafted: cracked ice stretching across a frozen lake, wisps of volumetric fog drifting between bare birch and frost-covered pines, and a living Blueprint bird flock that circles overhead.</p>
+      <div class="feat-list">
+        <div class="feat-row">Frozen lake with cracked ice surface detail</div>
+        <div class="feat-row">Volumetric ground fog — light and thick variants</div>
+        <div class="feat-row">Animated Blueprint bird flock system</div>
+        <div class="feat-row">Boreal forest — pine, birch, dead tree variants</div>
+        <div class="feat-row">Full landscape terrain with snow materials</div>
+        <div class="feat-row">Cinematic Sequencer animation included</div>
+      </div>
+    </div>
+    <div class="about-imgs reveal">
+      <div class="img-frost-block"></div>
+      <div class="img-main">
+        <img src="image2_1920x1080.jpg" alt="Frozen forest river" onerror="this.parentElement.style.background='#1a3344'">
+      </div>
+      <div class="img-sub">
+        <img src="1000725179.jpg" alt="Frozen lake wide view" onerror="this.parentElement.style.background='#0d1f2d'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <div class="section-header reveal">
+      <div>
+        <p class="label">Asset Gallery</p>
+        <h2 class="big-title" style="font-size:clamp(2rem,3vw,2.8rem);">EVERY SHOT, EVERY ANGLE</h2>
+      </div>
+      <a class="btn-ghost" href="https://www.fab.com/sellers/Campass%20Studios" target="_blank">View on Fab ↗</a>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="g">
+        <img src="1000725181.jpg" alt="Frozen lake sunrise" onerror="this.parentElement.style.background='#1a3344'">
+        <div class="g-overlay"></div>
+      </div>
+      <div class="g">
+        <img src="1000725180.jpg" alt="Forest river" onerror="this.parentElement.style.background='#0d1f2d'">
+        <div class="g-overlay"></div>
+      </div>
+      <div class="g">
+        <img src="image_1920x1080.png" alt="Wide frozen field" onerror="this.parentElement.style.background='#1a3344'">
+        <div class="g-overlay"></div>
+      </div>
+      <div class="g">
+        <img src="image2_1920x1080.jpg" alt="River through forest" onerror="this.parentElement.style.background='#0d1f2d'">
+        <div class="g-overlay"></div>
+      </div>
+      <div class="g">
+        <img src="1000725179.jpg" alt="Misty forest edge" onerror="this.parentElement.style.background='#1a3344'">
+        <div class="g-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-inner">
+    <div style="text-align:center;" class="reveal">
+      <p class="label" style="justify-content:center;">What You Get</p>
+      <h2 class="big-title" style="font-size:clamp(2rem,3.5vw,3rem);">BUILT FOR YOUR WORLD</h2>
+    </div>
+    <div class="features-grid reveal">
+      <div class="feat-card">
+        <span class="feat-icon">❄️</span>
+        <div class="feat-card-title">Frozen Lake Terrain</div>
+        <p class="feat-card-desc">Full landscape with cracked ice surface, frozen ground materials, and snow-covered vegetation across a vast open terrain.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🌫️</span>
+        <div class="feat-card-title">Volumetric Fog FX</div>
+        <p class="feat-card-desc">Two Cascade particle fog systems — light atmospheric mist and thick ground-hugging fog — for cinematic atmosphere.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🐦</span>
+        <div class="feat-card-title">Bird Flock Blueprint</div>
+        <p class="feat-card-desc">Fully animated bird flock actor with skeletal mesh birds. Customizable spawn count and flight radius — plug and play.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🌲</span>
+        <div class="feat-card-title">Boreal Forest Trees</div>
+        <p class="feat-card-desc">Frost pine, bare birch, and dead tree static mesh variants for dense or sparse forest compositions.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🎬</span>
+        <div class="feat-card-title">Cinematic Sequencer</div>
+        <p class="feat-card-desc">Pre-built Sequencer animation with camera moves for instant cinematic output — render-ready out of the box.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🗂️</span>
+        <div class="feat-card-title">Clean Folder Structure</div>
+        <p class="feat-card-desc">Organized into Blueprints, Landscape, Materials, Particles, Skeletal, StaticMeshes — easy migration to your project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + CTA -->
+<section class="contact-cta" id="contact">
+  <div class="contact-inner reveal">
+    <p class="label" style="justify-content:center;margin-bottom:1rem;">Get It Now</p>
+    <h2 class="big-title">YOUR WILDERNESS<br>AWAITS</h2>
+    <p>Available on Fab — Epic Games' official marketplace for Unreal Engine creators worldwide.</p>
+    <div class="cta-buttons">
+      <a class="btn-ice" href="https://www.fab.com/sellers/Campass%20Studios" target="_blank">Browse Campass Studios on Fab</a>
+      <button class="btn-ghost" onclick="showPage('docPage')">Read Documentation</button>
+    </div>
+    <a class="contact-email" href="mailto:campassstudios12@gmail.com">
+      ✉ campassstudios12@gmail.com
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">CAMPASS STUDIOS</div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="https://www.fab.com/sellers/Campass%20Studios" target="_blank">Fab Marketplace</a></li>
+    <li><a href="mailto:campassstudios12@gmail.com">Contact</a></li>
+    <li><a href="#" onclick="showPage('docPage');return false;">Docs</a></li>
+  </ul>
+  <p>© 2026 Campass Studios</p>
+</footer>
+
+</div><!-- end mainPage -->
+
+
+<!-- ════════════ DOC PAGE ════════════ -->
+<div id="docPage" class="page doc-page">
+
+<div class="doc-nav">
+  <span class="doc-nav-logo" onclick="showPage('mainPage')">CAMPASS STUDIOS — NORTHERN FOREST</span>
+  <button class="doc-back" onclick="showPage('mainPage')">← Back to Site</button>
+</div>
+
+<div class="doc-hero">
+  <span class="doc-badge">Official Documentation · v1.0</span>
+  <h1>Northern Forest</h1>
+  <p>Complete asset pack guide — Unreal Engine 4.19 and above</p>
+  <div class="doc-meta-row">
+    <div class="doc-meta-item"><div class="doc-meta-label">Publisher</div><div class="doc-meta-val">Campass Studios</div></div>
+    <div class="doc-meta-item"><div class="doc-meta-label">Version</div><div class="doc-meta-val">v1.0</div></div>
+    <div class="doc-meta-item"><div class="doc-meta-label">Engine</div><div class="doc-meta-val">UE 4.19 – 5.4</div></div>
+    <div class="doc-meta-item"><div class="doc-meta-label">Type</div><div class="doc-meta-val">Blueprint Only</div></div>
+    <div class="doc-meta-item"><div class="doc-meta-label">Platforms</div><div class="doc-meta-val">Windows / Mac</div></div>
+  </div>
+</div>
+
+<div class="doc-layout">
+  <nav class="doc-sidebar">
+    <div class="doc-sidebar-group">
+      <div class="doc-sidebar-heading">Getting Started</div>
+      <span class="doc-sidebar-link active" onclick="scrollDoc('d-overview',this)">Overview</span>
+      <span class="doc-sidebar-link" onclick="scrollDoc('d-install',this)">Installation</span>
+      <span class="doc-sidebar-link" onclick="scrollDoc('d-quickstart',this)">Quick Start</span>
+    </div>
+    <div class="doc-sidebar-group">
+      <div class="doc-sidebar-heading">Content</div>
+      <span class="doc-sidebar-link" onclick="scrollDoc('d-included',this)">What's Included</span>
+      <span class="doc-sidebar-link" onclick="scrollDoc('d-techspecs',this)">Technical Specs</span>
+      <span class="doc-sidebar-link" onclick="scrollDoc('d-structure',this)">Folder Structure</span>
+    </div>
+    <div class="doc-sidebar-group">
+      <div class="doc-sidebar-heading">Usage</div>
+      <span class="doc-sidebar-link" onclick="scrollDoc('d-demo',this)">Demo Level</span>
+      <span class="doc-sidebar-link" onclick="scrollDoc('d-birds',this)">Bird Blueprint</span>
+      <span class="doc-sidebar-link" onclick="scrollDoc('d-fog',this)">Fog Particles</span>
+      <span class="doc-sidebar-link" onclick="scrollDoc('d-perf',this)">Performance</span>
+    </div>
+    <div class="doc-sidebar-group">
+      <div class="doc-sidebar-heading">Support</div>
+      <span class="doc-sidebar-link" onclick="scrollDoc('d-faq',this)">FAQ</span>
+      <span class="doc-sidebar-link" onclick="scrollDoc('d-contact',this)">Contact</span>
+    </div>
+  </nav>
+
+  <main class="doc-content">
+
+    <div class="doc-sec" id="d-overview">
+      <div class="doc-sec-tag">Introduction</div>
+      <h2 class="doc-sec-title">OVERVIEW</h2>
+      <p><strong>Northern Forest</strong> is a cinematic, game-ready open-world environment pack built in Unreal Engine 4.19. Inspired by the remote boreal forests of Scandinavia and northern Canada, it delivers a photorealistic frozen wilderness — cracked ice, volumetric fog, living bird flocks, and a dramatic overcast sky.</p>
+      <p>This is a <strong>Blueprint-only</strong> project. No C++ required. Includes a pre-built demo level with cinematic lighting and Sequencer animation — render-ready immediately.</p>
+      <div class="feat-2col">
+        <div class="f-card"><div class="f-card-title">Frozen Wilderness</div><div class="f-card-desc">Vast frozen lake terrain with cracked ice, snow ground, and frost-covered vegetation.</div></div>
+        <div class="f-card"><div class="f-card-title">Living Environment</div><div class="f-card-desc">Animated bird flock Blueprint and volumetric fog particles bring the scene to life.</div></div>
+        <div class="f-card"><div class="f-card-title">Cinematic Ready</div><div class="f-card-desc">Pre-built Sequencer animation and cinematic camera framing — render in minutes.</div></div>
+        <div class="f-card"><div class="f-card-title">Blueprint Only</div><div class="f-card-desc">No C++ knowledge needed. Fully modular — drop assets anywhere in your project.</div></div>
+      </div>
+    </div>
+
+    <div class="doc-sec" id="d-install">
+      <div class="doc-sec-tag">Setup</div>
+      <h2 class="doc-sec-title">INSTALLATION</h2>
+      <div class="step-list">
+        <div class="step-row"><div class="step-n">1</div><div class="step-body"><div class="step-h">Purchase on Fab</div><div class="step-p">Go to fab.com, find Northern Forest by Campass Studios, click Add to My Library. Open Epic Games Launcher → Library → Fab Library.</div></div></div>
+        <div class="step-row"><div class="step-n">2</div><div class="step-body"><div class="step-h">Add to Project</div><div class="step-p">Click <strong>Add to Project</strong> and select your UE project. Assets are copied to your Content folder automatically.</div></div></div>
+        <div class="step-row"><div class="step-n">3</div><div class="step-body"><div class="step-h">Open in Unreal Engine</div><div class="step-p">In Content Browser navigate to <strong>Content → NorthernForest</strong> to find all assets.</div></div></div>
+        <div class="step-row"><div class="step-n">4</div><div class="step-body"><div class="step-h">Open Demo Level</div><div class="step-p">Go to <strong>Content → NorthernForest → Levels</strong> and open the demo level.</div></div></div>
+      </div>
+      <div class="note"><div class="note-h">Recommended Engine</div><p>Best results with <strong>UE 4.19 – 4.27</strong>. Compatible with UE5 up to 5.4. Note: Cascade particle fog systems are not supported in UE 5.5+.</p></div>
+    </div>
+
+    <div class="doc-sec" id="d-quickstart">
+      <div class="doc-sec-tag">Quick Start</div>
+      <h2 class="doc-sec-title">MIGRATE TO YOUR PROJECT</h2>
+      <div class="step-list">
+        <div class="step-row"><div class="step-n">1</div><div class="step-body"><div class="step-h">Select Assets</div><div class="step-p">In Content Browser, select the NorthernForest folder or specific assets.</div></div></div>
+        <div class="step-row"><div class="step-n">2</div><div class="step-body"><div class="step-h">Right Click → Migrate</div><div class="step-p">Right-click → <strong>Asset Actions → Migrate</strong>.</div></div></div>
+        <div class="step-row"><div class="step-n">3</div><div class="step-body"><div class="step-h">Select Destination</div><div class="step-p">Navigate to your project's Content folder → click <strong>Select Folder</strong>. All dependencies copy automatically.</div></div></div>
+      </div>
+    </div>
+
+    <div class="doc-sec" id="d-included">
+      <div class="doc-sec-tag">Content</div>
+      <h2 class="doc-sec-title">WHAT'S INCLUDED</h2>
+      <table class="doc-table">
+        <thead><tr><th>Asset Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Frozen Lake Landscape</td><td>Full terrain with cracked ice surface, snow, and frozen ground</td></tr>
+          <tr><td>Tree Meshes</td><td>Frost pine, bare birch, and dead tree static mesh variants</td></tr>
+          <tr><td>Foliage Meshes</td><td>Dry winter shrubs, frozen ground vegetation</td></tr>
+          <tr><td>Fog Particle FX</td><td>P_fog_01 (light mist) and P_Fog_thick (dense ground fog)</td></tr>
+          <tr><td>Bird Flock Blueprint</td><td>BP_BirdFlock — spawns and animates a flock of birds in flight</td></tr>
+          <tr><td>Bird Skeletal Mesh</td><td>SKM_bird with in-place flight animation</td></tr>
+          <tr><td>Materials</td><td>M_bird, M_Fog, M_Ground — PBR masters for all asset types</td></tr>
+          <tr><td>Demo Level</td><td>Pre-built cinematic scene with lighting and Sequencer</td></tr>
+          <tr><td>Cinematic Sequence</td><td>Camera animation ready for renders</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="doc-sec" id="d-techspecs">
+      <div class="doc-sec-tag">Technical</div>
+      <h2 class="doc-sec-title">TECHNICAL SPECIFICATIONS</h2>
+      <table class="doc-table">
+        <thead><tr><th>Property</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Engine Version (Native)</td><td>Unreal Engine 4.19</td></tr>
+          <tr><td>Supported Versions</td><td>4.19, 4.20, 4.21, 4.22, 4.23, 4.24, 4.25, 4.26, 4.27, 5.0, 5.1, 5.2, 5.3, 5.4</td></tr>
+          <tr><td>Project Type</td><td>Blueprint only — no C++ required</td></tr>
+          <tr><td>Rigged Assets</td><td>Yes — SKM_bird skeletal mesh</td></tr>
+          <tr><td>Animated</td><td>Yes — bird flight animation + Sequencer</td></tr>
+          <tr><td>Particle Systems</td><td>Cascade (Legacy) — 2 fog systems</td></tr>
+          <tr><td>Landscape</td><td><span class="yes">Yes</span> — full terrain with LODs</td></tr>
+          <tr><td>Windows</td><td><span class="yes">Yes</span></td></tr>
+          <tr><td>Mac</td><td><span class="yes">Yes</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="doc-sec" id="d-structure">
+      <div class="doc-sec-tag">Organization</div>
+      <h2 class="doc-sec-title">FOLDER STRUCTURE</h2>
+      <div class="code">
+Content/
+└── NorthernForest/
+    ├── Blueprints/
+    │   ├── <span class="cm">BP_BirdFlock      ← Bird flock actor</span>
+    │   └── <span class="cm">BP_BirdToSpawn    ← Individual bird</span>
+    ├── Landscape/        <span class="cm">← Terrain data</span>
+    ├── Levels/           <span class="cm">← Demo level</span>
+    ├── Materials/
+    │   ├── <span class="cm">M_bird, M_Fog, M_Ground</span>
+    ├── Particles/
+    │   ├── <span class="cm">P_fog_01          ← Light mist</span>
+    │   └── <span class="cm">P_Fog_thick       ← Dense fog</span>
+    ├── Sequence/         <span class="cm">← Cinematic camera animation</span>
+    ├── Skeletal/
+    │   └── <span class="cm">SKM_bird          ← Animated bird mesh</span>
+    ├── StaticMeshes/     <span class="cm">← Trees, shrubs, foliage</span>
+    └── TXT/              <span class="cm">← Documentation notes</span>
+      </div>
+    </div>
+
+    <div class="doc-sec" id="d-demo">
+      <div class="doc-sec-tag">Usage</div>
+      <h2 class="doc-sec-title">USING THE DEMO LEVEL</h2>
+      <p>The demo level is fully lit with a cinematic camera Sequencer animation. Open it and press Play in the Sequencer panel to see the full animated scene.</p>
+      <div class="note"><div class="note-h">High-Res Screenshot</div><p>Open level → Press <strong>G</strong> to hide editor UI → Press <strong>Ctrl+Shift+F11</strong> → Set multiplier to 4x for ultra quality render.</p></div>
+    </div>
+
+    <div class="doc-sec" id="d-birds">
+      <div class="doc-sec-tag">Usage</div>
+      <h2 class="doc-sec-title">BIRD FLOCK BLUEPRINT</h2>
+      <p>The <strong>BP_BirdFlock</strong> Blueprint spawns and controls a flock of animated birds flying in a circular pattern above the scene.</p>
+      <div class="step-list">
+        <div class="step-row"><div class="step-n">1</div><div class="step-body"><div class="step-h">Drag into Level</div><div class="step-p">Find BP_BirdFlock in Content → NorthernForest → Blueprints. Drag it into your level.</div></div></div>
+        <div class="step-row"><div class="step-n">2</div><div class="step-body"><div class="step-h">Adjust Settings</div><div class="step-p">Select the actor → Details panel → adjust spawn count and flight radius to match your scene scale.</div></div></div>
+        <div class="step-row"><div class="step-n">3</div><div class="step-body"><div class="step-h">Press Play</div><div class="step-p">Birds spawn and fly automatically when the level starts.</div></div></div>
+      </div>
+    </div>
+
+    <div class="doc-sec" id="d-fog">
+      <div class="doc-sec-tag">Usage</div>
+      <h2 class="doc-sec-title">FOG PARTICLE SYSTEMS</h2>
+      <p><strong>P_fog_01</strong> is a light, drifting atmospheric mist. <strong>P_Fog_thick</strong> is a dense ground-hugging fog for low-lying areas near water.</p>
+      <div class="note"><div class="note-h">⚠️ Cascade Particles</div><p>These fog systems use UE4's legacy Cascade particle system. They work in UE 4.19 – 5.4. They are NOT compatible with UE 5.5 or above, which removed Cascade support.</p></div>
+    </div>
+
+    <div class="doc-sec" id="d-perf">
+      <div class="doc-sec-tag">Optimization</div>
+      <h2 class="doc-sec-title">PERFORMANCE TIPS</h2>
+      <div class="step-list">
+        <div class="step-row"><div class="step-n">✓</div><div class="step-body"><div class="step-h">Reduce Bird Count</div><div class="step-p">Lower spawn count in BP_BirdFlock for better performance in real-time games.</div></div></div>
+        <div class="step-row"><div class="step-n">✓</div><div class="step-body"><div class="step-h">Cull Distance Volumes</div><div class="step-p">Add Cull Distance Volumes around dense foliage to hide small meshes at distance.</div></div></div>
+        <div class="step-row"><div class="step-n">✓</div><div class="step-body"><div class="step-h">Fog Emitter Placement</div><div class="step-p">Place fog particle emitters only where the camera sees them — avoid placing behind walls or out of camera range.</div></div></div>
+      </div>
+    </div>
+
+    <div class="doc-sec" id="d-faq">
+      <div class="doc-sec-tag">Help</div>
+      <h2 class="doc-sec-title">FAQ</h2>
+      <div class="note"><div class="note-h">Does this work in UE5?</div><p>Yes — compatible up to UE 5.4. Not recommended for UE 5.5+ due to Cascade particle deprecation.</p></div>
+      <div class="note"><div class="note-h">Do I need C++?</div><p>No. 100% Blueprint project. No programming required.</p></div>
+      <div class="note"><div class="note-h">Can I use this commercially?</div><p>Yes. Standard Fab license allows commercial use in games and applications.</p></div>
+      <div class="note"><div class="note-h">Can I modify the assets?</div><p>Yes. All materials, meshes, and Blueprints are fully editable.</p></div>
+    </div>
+
+    <div class="doc-sec" id="d-contact">
+      <div class="doc-sec-tag">Support</div>
+      <h2 class="doc-sec-title">CONTACT & SUPPORT</h2>
+      <p>If you have any questions or issues with this asset pack, contact us directly — we respond within 48 hours.</p>
+      <br>
+      <p><strong>Email:</strong> <a href="mailto:campassstudios12@gmail.com" style="color:var(--frost);">campassstudios12@gmail.com</a></p>
+      <p><strong>Fab:</strong> <a href="https://www.fab.com/sellers/Campass%20Studios" target="_blank" style="color:var(--frost);">fab.com/sellers/Campass Studios</a></p>
+      <br>
+      <a class="btn-ice" href="https://www.fab.com/sellers/Campass%20Studios" target="_blank" style="display:inline-block;margin-top:0.5rem;">Visit on Fab ↗</a>
+    </div>
+
+  </main>
+</div>
+
+<div class="doc-footer">
+  <p>© 2026 Campass Studios · Northern Forest v1.0 Documentation</p>
+  <a href="https://www.fab.com/sellers/Campass%20Studios" target="_blank">Fab Marketplace ↗</a>
+</div>
+
+</div><!-- end docPage -->
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function scrollDoc(id,el){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.doc-sidebar-link').forEach(l=>l.classList.remove('active'));
+  el.classList.add('active');
+}
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);obs.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
